@@ -1,0 +1,7 @@
+.list {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px auto 0 auto;
+}

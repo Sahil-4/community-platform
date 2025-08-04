@@ -1,0 +1,50 @@
+name: community_platform
+
+services:
+  mongodb:
+    container_name: mongodb
+    image: mongo
+    ports:
+      - "27017:27017"
+    networks:
+      - community_platform-net
+    volumes:
+      - community_platform-vol:/data/db
+
+  backend:
+    container_name: backend
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    env_file:
+      - ./backend/.env
+    networks:
+      - community_platform-net
+    volumes:
+      - community_platform-vol:/var/lib/backend/data
+
+  frontend:
+    container_name: frontend
+    build: ./frontend
+    ports:
+      - "4173:4173"
+    expose:
+      - 4173
+    depends_on:
+      - backend
+    env_file:
+      - ./frontend/.env
+    networks:
+      - community_platform-net
+    volumes:
+      - community_platform-vol:/var/lib/frontend/data
+
+networks:
+  community_platform-net:
+    driver: bridge
+
+volumes:
+  community_platform-vol:
+    driver: local
